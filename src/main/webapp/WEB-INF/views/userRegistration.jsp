@@ -1,0 +1,30 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<html>
+<head>
+    <title>Title</title>
+</head>
+<body>
+    <p>Зарегистроваться</p>
+    <div class="form">
+        <form method="post">
+            <input type="text" name="login" placeholder="Логин" class="postContentInput">
+            <input type="text" name="password" placeholder="Пароль" class="postContentInput">
+            <input type="text" name="passwordRepeat" placeholder="Повторите пароль" class="postContentInput">
+            <p class="hint">Введите username Telegram (например, @username)</p>
+            <input type="text" name="telegram" placeholder="Телеграм" class="postContentInput">
+            <p class="hint">Введите номер телефона в формате 8********** или +7**********</p>
+            <input type="text" name="phoneNumber" placeholder="Номер телефона" class="postContentInput">
+            <div class="postButtons">
+                <input type="submit" value="Зарегистрироваться" class="clickButton">
+                <a href="/service-search" class="clickButton" style="display: flex; align-items: center; justify-content: center;">Отмена</a>
+            </div>
+        </form>
+    </div>
+    <a href="${pageContext.servletContext.contextPath}/login">У меня уже есть аккаунт</a>
+    <c:if test="${not empty error}">
+        <p>Ошибка: ${error}</p>
+    </c:if>
+</body>
+</html>
