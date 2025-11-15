@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.example.exeptions.BookingCreationException;
+import org.example.exeptions.ReviewCreationException;
 import org.example.helpers.enums.ReviewAuthorType;
 import org.example.models.users.User;
 import org.example.services.interfaces.ReviewService;
@@ -36,14 +37,15 @@ public class ReviewServlet extends HttpServlet {
         try{
             if (reviewAuthorType == ReviewAuthorType.CLIENT){
                 reviewService.createReviewOnProvider(currentUser.getId(), targetUserId, reviewText);
+                resp.sendRedirect("/profile");
             } else if (reviewAuthorType == ReviewAuthorType.PROVIDER) {
                 reviewService.createReviewOnClient(currentUser.getId(), targetUserId, reviewText);
+                resp.sendRedirect("/profile");
             }
-        } catch (BookingCreationException e){
+        } catch (ReviewCreationException e){
             req.setAttribute("error", e.getMessage());
             req.getRequestDispatcher("/WEB-INF/views/createReview.jsp").forward(req, resp);
             return;
         }
-        resp.sendRedirect("/profile");
     }
 }

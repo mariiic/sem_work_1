@@ -5,19 +5,21 @@
 <html>
 <head>
     <title>Title</title>
+    <t:styles/>
 </head>
-<body>
+<body class="authorizationBody" style="margin: 30px">
 <t:provider provider="${provider}"></t:provider>
-<div>
-    <c:if test="${empty reviews}">
-        <h1>Ещё нет отзываов</h1>
-    </c:if>
-    <c:if test="${not empty reviews}">
-        <p>Отзывы от клиентов</p>
-        <c:forEach var="review" items="${reviews}">
-            <t:review review="${review}"/>
-        </c:forEach>
-    </c:if>
-</div>
+    <div class="reviewContainer">
+        <h2>Отзывы от клиентов</h2>
+        <c:if test="${empty reviews}">
+            <p>Ещё нет отзывов</p>
+        </c:if>
+        <c:if test="${not empty reviews}">
+            <c:forEach var="review" items="${reviews}">
+                <t:review review="${review}"/>
+            </c:forEach>
+        </c:if>
+    </div>
+
 </body>
 </html>

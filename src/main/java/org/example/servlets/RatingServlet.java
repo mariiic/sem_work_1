@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.example.exeptions.AccessException;
-import org.example.exeptions.DuplicateReviewException;
+import org.example.exeptions.RatingCreationException;
 import org.example.models.Booking;
 import org.example.models.users.User;
 import org.example.services.interfaces.BookingService;
@@ -38,11 +38,11 @@ public class RatingServlet extends HttpServlet {
         }
         try {
             ratingService.addRating(bookingId, rating);
-        } catch (DuplicateReviewException | AccessException e){
+            resp.sendRedirect("/profile");
+        } catch (RatingCreationException | AccessException e){
             req.setAttribute("error", e.getMessage());
             req.getRequestDispatcher("/WEB-INF/views/createRating.jsp").forward(req, resp);
             return;
         }
-        resp.sendRedirect("/profile");
     }
 }

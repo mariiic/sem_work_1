@@ -4,16 +4,17 @@
 <html>
 <head>
     <title>Title</title>
+    <t:styles/>
 </head>
-<body class="createPostBody">
+<body class="authorizationBody">
 <p>Войдите в аккаунт или зарегистрируйтесь</p>
 <div class="form">
     <form method="post">
-        <input type="text" name="login" placeholder="Логин" class="postContentInput">
-        <input type="text" name="password" placeholder="Пароль" class="postContentInput">
-        <div class="postButtons">
+        <input type="text" name="login" placeholder="Логин" class="contentInput">
+        <input type="text" name="password" placeholder="Пароль" class="contentInput">
+        <div class="clickButtonsContainer">
             <input type="submit" value="Войти" class="clickButton">
-            <a href="/service-search" class="clickButton" style="display: flex; align-items: center; justify-content: center;">Отмена</a>
+            <a href="/service-search" class="clickButton-a">Отмена</a>
         </div>
     </form>
 </div>

@@ -26,7 +26,7 @@
     <filter-mapping>
         <filter-name>AuthorizationFilter</filter-name>
         <url-pattern>/booking</url-pattern>
-        <!--<url-pattern>/provider</url-pattern>-->
+        <url-pattern>/provider</url-pattern>
         <url-pattern>/createRating</url-pattern>
         <url-pattern>/createReview</url-pattern>
         <url-pattern>/editProfile</url-pattern>

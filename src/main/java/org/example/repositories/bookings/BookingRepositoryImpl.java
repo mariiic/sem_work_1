@@ -35,34 +35,39 @@ public class BookingRepositoryImpl implements BookingRepository {
             """;
 
     private static final String GET_BOOKINGS_WITH_CLIENT_BY_ID_QUERY = """
-            select b.*, u.login as client_login
-            from bookings b 
-            left join users u on b.client_id = u.id
-            where provider_id = ?;
+            select b.*, u.login as client_login, u.phone_number as client_phone_number, 
+               u.telegram as client_telegram, r.id as review_id, ra.rating as rating
+            FROM bookings b 
+            LEFT JOIN users u ON b.client_id = u.id
+            LEFT JOIN reviews r ON r.target_user_id = b.client_id 
+                              AND r.author_id = b.provider_id
+                              AND r.author_type = 'PROVIDER'
+            LEFT JOIN ratings ra ON ra.booking_id = b.id
+                where provider_id = ?;
             """;
 
     private static final String GET_BOOKINGS_WITH_PROVIDER_BY_ID_QUERY = """
             SELECT b.*, u.login as provider_login, u.phone_number as provider_phone_number, 
-               u.telegram as provider_telegram, r.id as review_id, ra.rating as rating
-        FROM bookings b 
-        LEFT JOIN users u ON b.provider_id = u.id
-        LEFT JOIN reviews r ON r.target_user_id = b.provider_id 
-                          AND r.author_id = b.client_id
-                          AND r.author_type = 'CLIENT'
-        LEFT JOIN ratings ra ON ra.booking_id = b.id
-            where client_id = ?;
+                   u.telegram as provider_telegram, r.id as review_id, ra.rating as rating
+            FROM bookings b 
+            LEFT JOIN users u ON b.provider_id = u.id
+            LEFT JOIN reviews r ON r.target_user_id = b.provider_id 
+                              AND r.author_id = b.client_id
+                              AND r.author_type = 'CLIENT'
+            LEFT JOIN ratings ra ON ra.booking_id = b.id
+                where client_id = ?;
             """;
 
     private static final String GET_BOOKING_WITH_PROVIDER_BY_ID_QUERY = """
-        SELECT b.*, u.login as provider_login, u.phone_number as provider_phone_number, 
-               u.telegram as provider_telegram, r.id as review_id, ra.rating as rating
-        FROM bookings b 
-        LEFT JOIN users u ON b.provider_id = u.id
-        LEFT JOIN reviews r ON r.target_user_id = b.provider_id 
-                          AND r.author_id = b.client_id
-                          AND r.author_type = 'CLIENT'
-        LEFT JOIN ratings ra ON ra.booking_id = b.id
-        WHERE b.id = ?;
+            SELECT b.*, u.login as provider_login, u.phone_number as provider_phone_number, 
+                   u.telegram as provider_telegram, r.id as review_id, ra.rating as rating
+            FROM bookings b 
+            LEFT JOIN users u ON b.provider_id = u.id
+            LEFT JOIN reviews r ON r.target_user_id = b.provider_id 
+                              AND r.author_id = b.client_id
+                              AND r.author_type = 'CLIENT'
+            LEFT JOIN ratings ra ON ra.booking_id = b.id
+            WHERE b.id = ?;
     """;
 
     private static final String DELETE_BOOKING_BY_ID_QUERY = """
@@ -241,18 +246,28 @@ public class BookingRepositoryImpl implements BookingRepository {
     }
 
     private BookingWithClient toBookingWithClient(ResultSet resultSet) throws SQLException {
+        LocalDateTime completedAt = resultSet.getTimestamp("completed_at") != null
+                ? resultSet.getTimestamp("completed_at").toLocalDateTime()
+                : null;
         return new BookingWithClient(resultSet.getLong("id"),
                 resultSet.getLong("client_id"),
                 resultSet.getLong("provider_id"),
                 resultSet.getString("client_login"),
+                resultSet.getString("client_phone_number"),
+                resultSet.getString("client_telegram"),
                 resultSet.getString("title"),
                 resultSet.getString("description"),
                 BookingStatus.valueOf(resultSet.getString("status")),
                 resultSet.getTimestamp("created_at").toLocalDateTime(),
-                resultSet.getTimestamp("completed_at").toLocalDateTime());
+                completedAt,
+                (Integer) resultSet.getObject("rating"),
+                (Long) resultSet.getObject("review_id"));
     }
 
     private BookingWithProvider toBookingWithProvider(ResultSet resultSet) throws SQLException {
+        LocalDateTime completedAt = resultSet.getTimestamp("completed_at") != null
+                ? resultSet.getTimestamp("completed_at").toLocalDateTime()
+                : null;
         return new BookingWithProvider(resultSet.getLong("id"),
                 resultSet.getLong("client_id"),
                 resultSet.getLong("provider_id"),
@@ -263,12 +278,15 @@ public class BookingRepositoryImpl implements BookingRepository {
                 resultSet.getString("description"),
                 BookingStatus.valueOf(resultSet.getString("status")),
                 resultSet.getTimestamp("created_at").toLocalDateTime(),
-                resultSet.getTimestamp("completed_at").toLocalDateTime(),
+                completedAt,
                 (Integer) resultSet.getObject("rating"),
                 (Long) resultSet.getObject("review_id"));
     }
 
     private Booking toBooking(ResultSet resultSet) throws SQLException {
+        LocalDateTime completedAt = resultSet.getTimestamp("completed_at") != null
+                ? resultSet.getTimestamp("completed_at").toLocalDateTime()
+                : null;
         return new Booking(resultSet.getLong("id"),
                 resultSet.getLong("client_id"),
                 resultSet.getLong("provider_id"),
@@ -276,6 +294,6 @@ public class BookingRepositoryImpl implements BookingRepository {
                 resultSet.getString("description"),
                 BookingStatus.valueOf(resultSet.getString("status")),
                 resultSet.getTimestamp("created_at").toLocalDateTime(),
-                resultSet.getTimestamp("completed_at").toLocalDateTime());
+                completedAt);
     }
 }

@@ -5,28 +5,29 @@
 <html>
 <head>
     <title>Title</title>
+    <t:styles/>
 </head>
-<body>
+<body class="authorizationBody">
 <p>Зарегистроваться</p>
 <div class="form">
     <form method="post">
-        <input type="text" name="login" placeholder="Логин" class="postContentInput">
-        <input type="text" name="password" placeholder="Пароль" class="postContentInput">
-        <input type="text" name="passwordRepeat" placeholder="Повторите пароль" class="postContentInput">
+        <input type="text" name="login" placeholder="Логин" class="contentInput">
+        <input type="text" name="password" placeholder="Пароль" class="contentInput">
+        <input type="text" name="passwordRepeat" placeholder="Повторите пароль" class="contentInput">
         <p class="hint">Введите username Telegram (например, @username)</p>
-        <input type="text" name="telegram" placeholder="Телеграм" class="postContentInput">
+        <input type="text" name="telegram" placeholder="Телеграм" class="contentInput">
         <p class="hint">Ведите номер телефона в формате 8********** или +7**********</p>
-        <input type="text" name="phoneNumber" placeholder="Номер телефона" class="postContentInput">
+        <input type="text" name="phoneNumber" placeholder="Номер телефона" class="contentInput">
         <select name="serviceTypeId">
             <option value="">Выберите тип услуги</option>
             <c:forEach items="${serviceTypes}" var="serviceType">
                 <option value="${serviceType.id}">${serviceType.type}</option>
             </c:forEach>
         </select>
-        <input type="text" name="description" placeholder="Описание" class="postContentInput">
-        <input type="text" name="minPrice" placeholder="Минимальная цена за услугу" class="postContentInput">
-        <input type="text" name="maxPrice" placeholder="Максимальная цена за услугу" class="postContentInput">
-        <div class="postButtons">
+        <input type="text" name="description" placeholder="Описание" class="contentInput">
+        <input type="text" name="minPrice" placeholder="Минимальная цена за услугу" class="contentInput">
+        <input type="text" name="maxPrice" placeholder="Максимальная цена за услугу" class="contentInput">
+        <div class="clickButtonsContainer">
             <input type="submit" value="Зарегистрироваться" class="clickButton">
             <a href="/service-search" class="clickButton" style="display: flex; align-items: center; justify-content: center;">Отмена</a>
         </div>

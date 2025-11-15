@@ -10,6 +10,7 @@ import org.example.helpers.dto.BookingWithClient;
 import org.example.helpers.dto.BookingWithProvider;
 import org.example.helpers.dto.ReviewDTO;
 import org.example.helpers.enums.BookingStatus;
+import org.example.models.users.Provider;
 import org.example.models.users.User;
 import org.example.services.interfaces.*;
 
@@ -50,10 +51,12 @@ public class ProfileServlet extends HttpServlet {
                 bookingStatusListMap.getOrDefault(BookingStatus.COMPLETED, Collections.emptyList()));
 
         if (currentUser.isServiceProvider()){
+            Provider provider = currentUser.getProviderProfile();
             List<ReviewDTO> reviewsOnProvider = reviewService.getReviewsOnProviderById(userId);
             Map<BookingStatus, List<BookingWithClient>> bookingsWithClient = bookingService.getBookingsWithClientByProviderId(userId);
             Double averageRating = ratingService.getAverageRatingByProviderId(userId);
 
+            req.setAttribute("provider", provider);
             req.setAttribute("averageRating", averageRating);
             req.setAttribute("reviewsOnProvider", reviewsOnProvider);
             req.setAttribute("requestBookingsAsProvider",

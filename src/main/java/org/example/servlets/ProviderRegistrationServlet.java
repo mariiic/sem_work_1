@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.example.exeptions.AuthenticationException;
+import org.example.exeptions.FormValidationException;
 import org.example.models.ServiceType;
 import org.example.services.interfaces.AuthService;
 import org.example.services.interfaces.ServiceTypeService;
@@ -48,7 +49,7 @@ public class ProviderRegistrationServlet extends HttpServlet {
         String sessionId;
         try {
             sessionId = authService.registerProviderUser(login, password, passwordRepeat, telegram, phoneNumber, serviceTypeId, description, minPrice, maxPrice);
-        } catch (AuthenticationException e) {
+        } catch (FormValidationException e) {
             req.setAttribute("error", e.getMessage());
             req.getRequestDispatcher("/WEB-INF/views/providerRegistration.jsp").forward(req, resp);
             return;

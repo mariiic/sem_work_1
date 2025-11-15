@@ -2,6 +2,7 @@ package org.example.services.impl;
 
 import org.example.exeptions.AccessException;
 import org.example.exeptions.BookingCreationException;
+import org.example.exeptions.ReviewCreationException;
 import org.example.helpers.dto.ReviewDTO;
 import org.example.helpers.enums.ReviewAuthorType;
 import org.example.models.Review;
@@ -24,10 +25,13 @@ public class ReviewServiceImpl implements ReviewService {
     @Override
     public void createReviewOnClient(Long authorId, Long targetUserId, String reviewText) {
         if (bookingRepository.existsCompletedBookingBetweenUsers(targetUserId, authorId)){
+            if (reviewRepository.existsReviewBetweenUsers(authorId, targetUserId, ReviewAuthorType.CLIENT.getType())){
+                throw new ReviewCreationException("Вы уже сотавляли отзыв на этого клиента");
+            }
             Review review = new Review(null, authorId, targetUserId, ReviewAuthorType.PROVIDER, reviewText, LocalDateTime.now());
             reviewRepository.addReview(review);
         } else {
-            throw new BookingCreationException("Нет связанных с этим пользователем услуг");
+            throw new ReviewCreationException("Нет связанных с этим пользователем услуг");
         }
     }
 
@@ -35,12 +39,12 @@ public class ReviewServiceImpl implements ReviewService {
     public void createReviewOnProvider(Long authorId, Long targetUserId, String reviewText) {
         if (bookingRepository.existsCompletedBookingBetweenUsers(authorId, targetUserId)){
             if (reviewRepository.existsReviewBetweenUsers(authorId, targetUserId, ReviewAuthorType.CLIENT.getType())){
-                throw new BookingCreationException("Вы уже сотавляли отзыв на этого исполнителя");
+                throw new ReviewCreationException("Вы уже сотавляли отзыв на этого исполнителя");
             }
             Review review = new Review(null, authorId, targetUserId, ReviewAuthorType.CLIENT, reviewText, LocalDateTime.now());
             reviewRepository.addReview(review);
         } else {
-            throw new BookingCreationException("Нет связанных с этим пользователем услуг");
+            throw new ReviewCreationException("Нет связанных с этим пользователем услуг");
         }
     }
 

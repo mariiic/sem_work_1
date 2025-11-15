@@ -81,7 +81,7 @@ public class ReviewRepositoryImpl implements ReviewRepository {
             statement.setString(3, review.getAuthorType().getType());
             statement.setString(4, review.getReviewText());
             statement.setObject(5, review.getCreatedAt());
-            statement.executeQuery();
+            statement.executeUpdate();
         } catch (SQLException e){
             throw new RuntimeException(e);
         }

@@ -1,7 +1,7 @@
 package org.example.services.impl;
 
 import org.example.exeptions.AccessException;
-import org.example.exeptions.DuplicateReviewException;
+import org.example.exeptions.RatingCreationException;
 import org.example.helpers.dto.ProviderDTO;
 import org.example.helpers.enums.BookingStatus;
 import org.example.models.Booking;
@@ -30,7 +30,7 @@ public class RatingServiceImpl implements RatingService {
         Booking booking = bookingRepository.getBookingById(bookingId);
         Optional<Rating> ratingOpt = ratingRepository.getRatingByBookingId(bookingId);
         if (ratingOpt.isPresent()){
-            throw new DuplicateReviewException("Оценка на данную услугу уже поставлена");
+            throw new RatingCreationException("Оценка на данную услугу уже поставлена");
         } else if (booking.getStatus() != BookingStatus.COMPLETED){
             throw new AccessException("Заказ ещё в работе. Поставьте оценку, когда он будет завершён!");
         }
